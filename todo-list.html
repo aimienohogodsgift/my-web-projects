@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive To-Do List</title>
+
+  <style>
+    /* The CSS creates a clean, responsive layout so the application is
+       readable on both desktop and mobile screens. */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eef7f1, #f7f9fb);
+      color: #1f2937;
+    }
+
+    .todo-app {
+      width: min(720px, 100%);
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(31, 41, 55, 0.12);
+    }
+
+    h1 { margin: 0 0 8px; font-size: 30px; color: #173b2a; }
+    .subtitle { margin: 0 0 22px; color: #667085; }
+
+    .task-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    #taskInput {
+      flex: 1;
+      padding: 13px 14px;
+      border: 1px solid #d0d5dd;
+      border-radius: 9px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    #taskInput:focus {
+      border-color: #2e9f5b;
+      box-shadow: 0 0 0 3px rgba(46, 159, 91, 0.12);
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #addTaskButton {
+      background: #2e9f5b;
+      color: white;
+      padding: 12px 18px;
+    }
+
+    #addTaskButton:hover { background: #24834a; }
+
+    #taskList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #e4e7ec;
+      border-radius: 10px;
+      background: #fbfcfd;
+    }
+
+    .task-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #2e9f5b;
+    }
+
+    .task-text {
+      flex: 1;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: #98a2b3;
+    }
+
+    .edit-button { background: #2563eb; color: white; }
+    .remove-button { background: #e5484d; color: white; }
+    .edit-button:hover { background: #1d4ed8; }
+    .remove-button:hover { background: #c9363b; }
+
+    .status {
+      min-height: 20px;
+      margin: 8px 0 14px;
+      color: #667085;
+      font-size: 13px;
+    }
+
+    /* The custom modal provides an Edit Task dialog with explicit
+       OK and Cancel controls instead of relying on browser-specific prompts. */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.48);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .edit-dialog {
+      width: min(430px, 100%);
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .edit-dialog h2 {
+      margin-top: 0;
+      color: #173b2a;
+    }
+
+    #editTaskInput {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #98a2b3;
+      border-radius: 8px;
+      font-size: 15px;
+      margin: 8px 0 18px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    #cancelEditButton { background: #eaecf0; color: #344054; }
+    #saveEditButton { background: #2e9f5b; color: white; }
+
+    @media (max-width: 560px) {
+      .todo-app { padding: 20px; }
+      .task-form { flex-direction: column; }
+      #addTaskButton { width: 100%; }
+      .task-item { align-items: flex-start; flex-wrap: wrap; }
+      .task-text { min-width: 60%; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="todo-app">
+    <h1>To-Do List</h1>
+    <p class="subtitle">
+      Add, edit, complete, and remove tasks without refreshing the page.
+    </p>
+
+    <!-- The form contains the required text input and Add Task button. -->
+    <form id="taskForm" class="task-form">
+      <input
+        id="taskInput"
+        type="text"
+        placeholder="Enter new task"
+        aria-label="Enter new task"
+      >
+      <button id="addTaskButton" type="submit">Add Task</button>
+    </form>
+
+    <div id="statusMessage" class="status" aria-live="polite"></div>
+
+    <!-- JavaScript dynamically appends each task <li> to this <ul>. -->
+    <ul id="taskList" aria-label="To-do tasks"></ul>
+  </main>
+
+  <!-- This modal is displayed when a user chooses Edit. -->
+  <div
+    id="editModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editDialogTitle"
+  >
+    <div class="edit-dialog">
+      <h2 id="editDialogTitle">Edit task</h2>
+      <label for="editTaskInput">Task name</label>
+      <input id="editTaskInput" type="text">
+
+      <div class="dialog-actions">
+        <button id="cancelEditButton" type="button">Cancel</button>
+        <button id="saveEditButton" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const statusMessage = document.getElementById('statusMessage');
+    const editModal = document.getElementById('editModal');
+    const editTaskInput = document.getElementById('editTaskInput');
+    const saveEditButton = document.getElementById('saveEditButton');
+    const cancelEditButton = document.getElementById('cancelEditButton');
+
+    let taskBeingEdited = null;
+
+    // Creates the DOM structure for one task so new tasks have the
+    // same checkbox, text, Edit button, and Remove button.
+    function createTaskElement(taskText, completed = false) {
+      const taskItem = document.createElement('li');
+      taskItem.className = 'task-item';
+
+      if (completed) {
+        taskItem.classList.add('completed');
+      }
+
+      taskItem.innerHTML = `
+        <input
+          class="task-checkbox"
+          type="checkbox"
+          aria-label="Mark task complete"
+          ${completed ? 'checked' : ''}
+        >
+        <span class="task-text"></span>
+        <button class="edit-button" type="button" data-action="edit">Edit</button>
+        <button class="remove-button" type="button" data-action="remove">Remove</button>
+      `;
+
+      taskItem.querySelector('.task-text').textContent = taskText;
+      return taskItem;
+    }
+
+    // Validates the new task, adds it to the DOM, and clears the input.
+    function addTask(taskText) {
+      const cleanText = taskText.trim();
+
+      if (!cleanText) {
+        statusMessage.textContent = 'Please enter a task before adding it.';
+        taskInput.focus();
+        return;
+      }
+
+      taskList.appendChild(createTaskElement(cleanText));
+      taskInput.value = '';
+      statusMessage.textContent = 'Task added.';
+      taskInput.focus();
+    }
+
+    // Opens the edit dialog for the selected task.
+    function openEditDialog(taskItem) {
+      taskBeingEdited = taskItem;
+      editTaskInput.value =
+        taskItem.querySelector('.task-text').textContent;
+
+      editModal.classList.add('open');
+      editTaskInput.focus();
+      editTaskInput.select();
+    }
+
+    // Saves the edited text by changing the selected task's DOM content.
+    function saveEditedTask() {
+      if (!taskBeingEdited) return;
+
+      const updatedText = editTaskInput.value.trim();
+
+      if (!updatedText) {
+        editTaskInput.focus();
+        return;
+      }
+
+      taskBeingEdited.querySelector('.task-text').textContent = updatedText;
+      closeEditDialog();
+      statusMessage.textContent = 'Task updated.';
+    }
+
+    function closeEditDialog() {
+      editModal.classList.remove('open');
+      taskBeingEdited = null;
+    }
+
+    // The form submit event handles the Add Task button and Enter key.
+    taskForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      addTask(taskInput.value);
+    });
+
+    /*
+      EVENT DELEGATION:
+      One click listener on the parent <ul> handles Edit, Remove, and
+      checkbox interactions for every current and future task. This avoids
+      creating separate click listeners for every dynamically added task.
+    */
+    taskList.addEventListener('click', (event) => {
+      const taskItem = event.target.closest('.task-item');
+      if (!taskItem) return;
+
+      if (event.target.classList.contains('task-checkbox')) {
+        taskItem.classList.toggle('completed', event.target.checked);
+
+        statusMessage.textContent = event.target.checked
+          ? 'Task completed.'
+          : 'Task marked incomplete.';
+        return;
+      }
+
+      const actionButton = event.target.closest('button[data-action]');
+      if (!actionButton) return;
+
+      if (actionButton.dataset.action === 'edit') {
+        openEditDialog(taskItem);
+      }
+
+      if (actionButton.dataset.action === 'remove') {
+        taskItem.remove();
+        statusMessage.textContent = 'Task removed.';
+      }
+    });
+
+    // These buttons control the custom Edit dialog.
+    saveEditButton.addEventListener('click', saveEditedTask);
+    cancelEditButton.addEventListener('click', closeEditDialog);
+
+    // Keyboard support makes editing easier: Enter saves and Escape cancels.
+    editTaskInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        saveEditedTask();
+      }
+
+      if (event.key === 'Escape') {
+        closeEditDialog();
+      }
+    });
+
+    // Sample tasks make the required interface visible immediately.
+    taskList.appendChild(
+      createTaskElement('Finish CS2205 programming assignment', true)
+    );
+    taskList.appendChild(
+      createTaskElement('Buy vegetables')
+    );
+  </script>
+</body>
+</html>
