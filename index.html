@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Godsgift Aimienoho | Web Developer Portfolio</title>
+
+    <meta name="description" content="Explore the web development projects of Godsgift Aimienoho, a Computer Science student learning HTML, CSS, and JavaScript.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            border-bottom: 1px solid #1f2937;
+            background: #0b1120;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        /* Hero section */
+
+        .hero {
+            padding: 90px 0 75px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #60a5fa;
+            background: #172554;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #f8fafc;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+
+        .about-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 28px;
+            border-radius: 14px;
+        }
+
+        .about-box p {
+            color: #cbd5e1;
+        }
+
+        /* Project cards */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+        }
+
+        .project-number {
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            color: #f8fafc;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            background: #1e293b;
+            color: #93c5fd;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .project-link {
+            color: #60a5fa;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            color: #bfdbfe;
+        }
+
+        /* Contact */
+
+        .contact-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: #94a3b8;
+            margin: 15px 0 25px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid #1f2937;
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 800px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 0 45px;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Gmodern.</a>
+                <a href="#projects" class="nav-link">My Projects ↓</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="hero">
+            <div class="container">
+
+                <span class="hero-label">
+                    Computer Science Student | Aspiring Developer
+                </span>
+
+                <h1>
+                    Hi, I'm <span>Godsgift Aimienoho.</span>
+                </h1>
+
+                <p>
+                    I'm a Computer Science student at the University of the People,
+                    exploring web development and building practical projects
+                    as I grow my skills in technology.
+                </p>
+
+                <a href="#projects" class="button">
+                    Explore My Projects
+                </a>
+
+            </div>
+        </section>
+
+        <!-- About -->
+
+        <section id="about">
+            <div class="container">
+
+                <h2 class="section-title">About Me</h2>
+
+                <p class="section-description">
+                    A little about my learning journey.
+                </p>
+
+                <div class="about-box">
+                    <p>
+                        I'm currently learning HTML, CSS, and JavaScript
+                        through coursework and hands-on practice.
+                        These projects represent my progress in understanding
+                        how websites work, how users interact with interfaces,
+                        and how code can solve everyday problems.
+                        I'm committed to improving my skills and building
+                        useful digital experiences.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects -->
+
+        <section id="projects">
+            <div class="container">
+
+                <h2 class="section-title">My Projects</h2>
+
+                <p class="section-description">
+                    A few practical projects I've built while learning web development.
+                </p>
+
+                <div class="projects-grid">
+
+                    <!-- Project 1 -->
+
+                    <article class="project-card">
+
+                        <div class="project-number">PROJECT 01</div>
+
+                        <h3>Temperature Converter</h3>
+
+                        <p>
+                            A simple tool for converting temperatures
+                            between Celsius and Fahrenheit.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <a href="temperature-converter.html" class="project-link">
+                            View Project →
+                        </a>
+
+                    </article>
+
+                    <!-- Project 2 -->
+
+                    <article class="project-card">
+
+                        <div class="project-number">PROJECT 02</div>
+
+                        <h3>Interactive To-Do List</h3>
+
+                        <p>
+                            A task manager that allows users to add,
+                            edit, and manage their daily tasks.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <a href="todo-list.html" class="project-link">
+                            View Project →
+                        </a>
+
+                    </article>
+
+                    <!-- Project 3 -->
+
+                    <article class="project-card">
+
+                        <div class="project-number">PROJECT 03</div>
+
+                        <h3>Contact Form</h3>
+
+                        <p>
+                            A form interface with input validation
+                            and helpful error messages.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <a href="contact-form.html" class="project-link">
+                            View Project →
+                        </a>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+
+        <section id="contact">
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <h2 class="section-title">
+                        Let's Connect
+                    </h2>
+
+                    <p>
+                        I'm open to learning opportunities,
+                        collaboration, and connecting with people
+                        in technology.
+                    </p>
+
+                    <a
+                        href="https://github.com/aimienohogodsgift"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button"
+                    >
+                        Visit My GitHub
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 Godsgift Aimienoho | Built with HTML and CSS
+        </div>
+    </footer>
+
+</body>
+  </html>
+  
